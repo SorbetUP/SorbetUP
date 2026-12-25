@@ -70,7 +70,9 @@ Most configurations ran with a single seed and the held-out split was looked at 
 
 **A person and a coding agent should work on the same readable artefact, and the agent should only have to read the part it needs.** Less context means less compute and a lower bill; a shared artefact means the work can be checked.
 
-<a href="https://github.com/SorbetUP/Graphimo">
+**[Try Graphimo in your browser →](https://sorbetup.github.io/Graphimo/)** Nothing to install; the first visit downloads Python (about 30 MB).
+
+<a href="https://sorbetup.github.io/Graphimo/">
   <img src="assets/graphimo-canvas.png" width="100%" alt="Graphimo canvas: a noisy signal block feeding a moving average, a statistics table, a comparison plot and a frequency spectrum.">
 </a>
 
@@ -78,7 +80,7 @@ Most configurations ran with a single seed and the held-out split was looked at 
 - Compare parameter variants, keep run history, branch from an earlier experiment.
 - Optional PyTorch architecture editing, plus an addon system.
 
-`Python` `JavaScript` · release candidate · Apache-2.0 · [**Repository →**](https://github.com/SorbetUP/Graphimo)
+`Python` `JavaScript` · release candidate · Apache-2.0 · [**Live demo →**](https://sorbetup.github.io/Graphimo/) · [**Repository →**](https://github.com/SorbetUP/Graphimo)
 
 ## How I work
 
