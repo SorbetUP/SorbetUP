@@ -2,62 +2,60 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/header-narrow-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/header-narrow-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-wide-dark.svg">
-  <img src="assets/header-wide-light.svg" width="100%" alt="SorbetUP. Learning representations, and building tools that people and agents share. A research loop: hypothesis, implement, experiment, analyse, refine.">
+  <img src="assets/header-wide-light.svg" width="100%" alt="Diagram of a joint-embedding predictive architecture: an encoder and an action-conditioned predictor estimate the representation that a target encoder computes from the next observation.">
 </picture>
 
-I am an engineering student in AI and data science, working on AI for healthcare. My long-term goal is research on how models learn structured representations of the world.
+I am an engineering student in AI and data science, working on AI for healthcare, and **I am looking for a PhD in machine learning**. I am most interested in how models learn structured representations by prediction, and in what they miss when they do.
 
-One idea connects most of what I build: **a person and a coding agent should work on the same readable artefact, and the agent should only have to read the part it needs.** Less context means less compute and a lower bill. A shared artefact means the work can be checked. I build with coding agents on purpose, to find out how to get both.
+## Research interests
 
-## Graphimo
+- **Predictive representation learning.** What does a joint-embedding objective such as a JEPA keep, and what does it silently throw away?
+- **World models.** How should objects, relations and the effect of actions be represented in a latent space?
+- **Compositional generalisation.** Can learned mechanisms be recombined in situations never seen in training?
+- **Efficiency.** Where can a better architecture replace more parameters and more compute?
 
-**A visual canvas for Python programs and experiments.** Functions become blocks you connect, run and inspect; the program stays a plain `.py` file.
+These are the questions I want to work on, not results I claim.
+
+## Machine learning work
+
+### FaceOcclusion: how much of a face is hidden?
+
+An ongoing team project: regressing the hidden fraction of a face from 100,000 noisily labelled images, under label shift and a fairness-aware metric. PyTorch.
+
+| Question | What the experiments show |
+| --- | --- |
+| Does specialised pretraining help? | With frozen backbones and 100 labels, a face-specialised network scores 2.8× better than an ImageNet one (mean of three seeds). After full fine-tuning the advantage mostly disappears. |
+| Why did the score plateau? | Occluders of known size showed that the models badly under-estimated occlusion. Realigning the training distribution cut that error from 0.100 to 0.025, at the price of over-estimating clean faces. |
+| What did not work? | Group-balanced losses, larger inputs and EfficientNet-B0 brought no gain. The LoRA run was inconclusive. |
+
+<img src="assets/data-efficiency.png" width="100%" alt="Validation score against number of labels for a face-specialised network and ResNet-18 with frozen backbones: the specialised network is better at every size.">
+
+Most configurations ran with a single seed and the held-out split was looked at several times; the write-up says so.
+
+[**Read the study →**](https://github.com/SorbetUP/FaceOcclusion)
+
+## Research tooling
+
+### Graphimo: a visual canvas for Python experiments
+
+Functions become blocks you connect, run and compare, while the program stays a plain `.py` file. Optional PyTorch architecture editing, run history, and an interface through which coding agents read only the blocks they need.
 
 <a href="https://github.com/SorbetUP/Graphimo">
   <img src="assets/graphimo-canvas.png" width="100%" alt="Graphimo canvas: a noisy signal block feeding a moving average, a statistics table, a comparison plot and a frequency spectrum.">
 </a>
 
-- Compare parameter variants, keep run history, branch from an earlier experiment.
-- Agents can search existing components, read only the relevant blocks and detect conflicting edits through revision checks.
-- Optional PyTorch architecture editing, plus an addon system.
-
 `Python` `JavaScript` · release candidate · Apache-2.0 · [**Repository →**](https://github.com/SorbetUP/Graphimo)
 
-## FaceOcclusion
-
-**How much of a face is hidden?** An ongoing team project on regression under label noise, distribution shift and a fairness-aware metric.
-
-- With frozen backbones and 100 labels, a face-specialised network scored 2.8× better than an ImageNet one (mean of three seeds).
-- Once both were fully fine-tuned, that advantage mostly disappeared. The write-up reports this, the other negative results and the limits of the evaluation.
-
-<img src="assets/face-occlusion.png" width="100%" alt="A painting with a growing black rectangle. The first ensemble's estimate moves from 0.17 to 0.23, the final one from 0.17 to 0.61.">
-
-<sub>A growing occluder on a painting by Edgar Degas (The Met, CC0): estimates before and after the training distribution was realigned with the test one.</sub>
-
-`PyTorch` · work in progress · MIT (code) · [**Repository →**](https://github.com/SorbetUP/FaceOcclusion)
-
-## Also
-
-| Project | What it is |
-| --- | --- |
-| [**CodexForge**](https://github.com/SorbetUP/CodexForge) | A reinstallable setup that reduces the tokens coding agents consume. It assembles existing tools such as Headroom and RTK with skills and project memory. MIT. |
-| [**ElephantNote**](https://github.com/SorbetUP/ElephantNote) | Local-first Markdown notes with search, a note graph, sync and optional local models, extended through [addons](https://github.com/SorbetUP/Elephant-Addons). In development, source-available for noncommercial use. |
-| [**zgx**](https://github.com/SorbetUP/zgx) (fork) | A retained-mode Rust GUI framework by [its upstream authors](https://github.com/zeronsh/zgx). My side branches experiment with embedding Chromium and tracing first-frame latency. |
-
-## Questions I care about
-
-- Which structure can a model learn without exhaustive labels?
-- What does a predictive objective such as a JEPA keep, and what does it silently throw away?
-- How should objects, relations and their transformations be represented in a latent space?
-- Can learned mechanisms be reused compositionally in situations never seen in training?
-- Where can a better architecture replace more parameters?
-
-These are interests and open questions, not results.
-
-## How I work
+## How I run experiments
 
 `hypothesis → implementation → experiment → analysis → refinement`
 
-Change one thing at a time. Compare against a baseline given the same data and budget. Write the success criterion before reading the numbers. Keep negative results. Prefer experiments that fit on one machine.
+Change one thing at a time. Give the baseline the same data and budget. Write the success criterion before reading the numbers. Keep negative results.
 
-<sub>Python · PyTorch · Rust · C · Linux and macOS</sub>
+## Other engineering
+
+- [**AgentForge**](https://github.com/SorbetUP/AgentForge): a setup that reduces the tokens coding agents consume, built around existing tools such as Headroom and RTK.
+- [**ElephantNote**](https://github.com/SorbetUP/ElephantNote): local-first Markdown notes with search and a note graph. In development, source-available for noncommercial use.
+- [**zgx**](https://github.com/SorbetUP/zgx) (fork of [zeronsh/zgx](https://github.com/zeronsh/zgx)): side branches experimenting with embedding Chromium in a Rust GUI framework.
+
+<sub>Python · PyTorch · Rust · C. I build with coding agents, and care about making their work checkable and cheap.</sub>

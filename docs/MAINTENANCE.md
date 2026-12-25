@@ -11,7 +11,7 @@ correct until the projects it describes change.
 | `scripts/build_header.py` | Source of the four header SVGs |
 | `assets/header-*.svg` | Generated: wide and narrow, light and dark |
 | `assets/graphimo-canvas.png` | Copied from Graphimo's `docs/images` |
-| `assets/face-occlusion.png` | Copied from FaceOcclusion's `assets` |
+| `assets/data-efficiency.png` | Copied from FaceOcclusion's `assets` |
 | `assets/fonts/` | IBM Plex, under the SIL Open Font License |
 
 ## Changing the header
