@@ -60,7 +60,7 @@ class Painter(NamedTuple):
         width = self.sans.width(name, 19) + self.sans.width(index, 12)
         left = x - width / 2
         body = (
-            f'<circle cx="{x}" cy="{y}" r="26" fill="none" '
+            f'<circle cx="{x}" cy="{y}" r="26" fill="{self.theme.node}" '
             f'stroke="{self.theme.line}" stroke-width="1.4"/>'
             + self.sans.draw(name, left, y + 5, 19, ink)
             + self.sans.draw(index, left + self.sans.width(name, 19), y + 10, 12, ink)
