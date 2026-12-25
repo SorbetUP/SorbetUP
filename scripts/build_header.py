@@ -164,10 +164,11 @@ def wide(theme: Theme, sans: Face, bold: Face, mono: Face) -> str:
         f"M866 {middle}C892 {middle} 884 276 812 276H68C-4 276 -12 {middle} 14 {middle}"
     )
     route = f"M14 {middle}H866{back[back.index('C'):]}"
-    body += pulse(back, theme) + signal(route, theme)
+    body += pulse(back, theme)
     body += cursor(318, 160, "me", theme.me, mono, theme)
     body += cursor(668, 166, "agent", theme.agent, mono, theme)
-    return document(880, 284, body)
+    # The signal is painted first so that it passes behind the blocks.
+    return document(880, 284, signal(route, theme) + body)
 
 
 def narrow(theme: Theme, sans: Face, bold: Face, mono: Face) -> str:
@@ -197,11 +198,12 @@ def narrow(theme: Theme, sans: Face, bold: Face, mono: Face) -> str:
     last = top + (len(STEPS) - 1) * (box_h + gap) + box_h / 2
     back = f"M{left} {last}C12 {last} 12 {first} {left} {first}"
     route = f"M{left} {first}H{center}V{last}H{left}" + back[back.index("C") :]
-    body += pulse(back, theme) + signal(route, theme)
+    body += pulse(back, theme)
     body += port(left, first, theme) + port(left, last, theme)
     body += cursor(268, 230, "me", theme.me, mono, theme)
     body += cursor(252, 408, "agent", theme.agent, mono, theme)
-    return document(360, 510, body)
+    # The signal is painted first so that it passes behind the blocks.
+    return document(360, 510, signal(route, theme) + body)
 
 
 def main() -> None:
