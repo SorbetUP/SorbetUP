@@ -9,7 +9,9 @@ correct until the projects it describes change.
 | --- | --- |
 | `README.md` | The profile |
 | `scripts/build_header.py` | Source of the four header SVGs |
-| `assets/header-*.svg` | Generated: wide and narrow, light and dark |
+| `scripts/build_jepa.py` | Source of the research figure |
+| `assets/header-*.svg`, `assets/jepa-*.svg` | Generated: wide and narrow, light and dark |
+| `assets/face-occlusion.png` | Copied from FaceOcclusion's `assets` |
 | `assets/graphimo-canvas.png` | Copied from Graphimo's `docs/images` |
 | `assets/data-efficiency.png` | Copied from FaceOcclusion's `assets` |
 | `assets/fonts/` | IBM Plex, under the SIL Open Font License |
@@ -21,6 +23,7 @@ conda create -n profile python=3.12
 conda activate profile
 pip install -r requirements.txt
 python scripts/build_header.py
+python scripts/build_jepa.py
 black . && ruff check . && pytest -q
 ```
 

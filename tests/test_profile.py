@@ -9,7 +9,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 README = (ROOT / "README.md").read_text(encoding="utf-8")
-HEADERS = sorted((ROOT / "assets").glob("header-*.svg"))
+FIGURES = sorted((ROOT / "assets").glob("*.svg"))
 TEXT_FILES = [
     path
     for path in ROOT.rglob("*")
@@ -32,9 +32,9 @@ def test_images_have_alternative_text() -> None:
     assert all(re.search(r'alt="[^"]{20,}"', image) for image in images)
 
 
-@pytest.mark.parametrize("path", HEADERS, ids=lambda path: path.stem)
-def test_header_is_self_contained_svg(path: Path) -> None:
-    """Headers parse, carry no live text or script, and load nothing external."""
+@pytest.mark.parametrize("path", FIGURES, ids=lambda path: path.stem)
+def test_figure_is_self_contained_svg(path: Path) -> None:
+    """Figures parse, carry no live text or script, and load nothing external."""
     source = path.read_text(encoding="utf-8")
     ET.fromstring(source)
     assert "<script" not in source and "<text" not in source
@@ -42,14 +42,16 @@ def test_header_is_self_contained_svg(path: Path) -> None:
     assert path.stat().st_size < 100_000
 
 
-def test_headers_match_their_generator(tmp_path: Path) -> None:
-    """Committed headers are what the generator produces."""
-    generator = runpy.run_path(str(ROOT / "scripts" / "build_header.py"))
+@pytest.mark.parametrize("script", ["build_header", "build_jepa"])
+def test_figures_match_their_generator(script: str, tmp_path: Path) -> None:
+    """Committed figures are what the generators produce."""
+    generator = runpy.run_path(str(ROOT / "scripts" / f"{script}.py"))
     generator["main"].__globals__["ASSETS"] = tmp_path
     generator["main"]()
-    assert len(HEADERS) == 4
-    for path in HEADERS:
-        assert (tmp_path / path.name).read_text() == path.read_text(), path.name
+    built = sorted(tmp_path.iterdir())
+    assert len(built) == 4
+    for path in built:
+        assert (ROOT / "assets" / path.name).read_text() == path.read_text(), path.name
 
 
 @pytest.mark.parametrize("path", TEXT_FILES, ids=lambda path: path.name)
